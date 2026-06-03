@@ -18,7 +18,7 @@ class BusRoute:
     根据起点和终点查询公交/地铁规划线路
     """
     
-    API_URL = "http://api.tianditu.gov.cn/bus"
+    API_URL = "http://api.tianditu.gov.cn/transit"
     
     # 路线规划类型 (按位判断)
     LINE_TYPE_FAST = "1"      # 较快捷
@@ -31,9 +31,6 @@ class BusRoute:
         self.timeout = timeout
         self.retry = retry
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        })
     
     def route(
         self,
@@ -77,11 +74,11 @@ class BusRoute:
         """
         params = {
             "postStr": json.dumps({
-                "startPosition": start,
-                "endPosition": end,
-                "lineType": line_type,
-            }),
-            "type": "search",
+                "startposition": start,
+                "endposition": end,
+                "linetype": line_type,
+            }, separators=(",", ":")),
+            "type": "busline",
             "tk": self.key,
         }
         

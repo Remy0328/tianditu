@@ -3,16 +3,15 @@
 统一管理所有天地图 API 服务
 """
 
-import requests
 from typing import Optional
 
-from geocoder import Geocoder
-from reverse_geocoder import ReverseGeocoder
-from poi_search import POISearch
-from administrative import Administrative
-from bus_route import BusRoute
-from drive_route import DriveRoute
-from static_map import StaticMap
+from .geocoder import Geocoder
+from .reverse_geocoder import ReverseGeocoder
+from .poi_search import POISearch
+from .administrative import Administrative
+from .bus_route import BusRoute
+from .drive_route import DriveRoute
+from .static_map import StaticMap
 
 
 class TiandituClient:
@@ -37,7 +36,7 @@ class TiandituClient:
         self.key = key
         self.timeout = timeout
         self.retry = retry
-        
+
         # 初始化各服务
         self.geocoder = Geocoder(key, timeout, retry)
         self.reverse_geocoder = ReverseGeocoder(key, timeout, retry)
@@ -45,7 +44,7 @@ class TiandituClient:
         self.administrative = Administrative(key, timeout, retry)
         self.bus_route = BusRoute(key, timeout, retry)
         self.drive_route = DriveRoute(key, timeout, retry)
-        self.static_map = StaticMap(key, timeout, retry)
+        self.static_map = StaticMap(key)
     
     def geocode(self, address: str) -> Optional[dict]:
         """地址转经纬度"""
@@ -57,7 +56,7 @@ class TiandituClient:
     
     def search_poi(self, keyword: str, **kwargs) -> Optional[dict]:
         """POI搜索"""
-        return self.poi_search.search(keyword, **kwargs)
+        return self.poi_search.search_all(keyword, **kwargs)
     
     def get_administrative(self, keyword: str, **kwargs) -> Optional[dict]:
         """行政区划查询"""

@@ -11,8 +11,6 @@ import time
 import requests
 from typing import Optional, Dict, Any, Tuple
 
-from docutils.nodes import address
-
 
 class Geocoder:
     """
@@ -27,9 +25,6 @@ class Geocoder:
         self.timeout = timeout
         self.retry = retry
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        })
     
     def geocode(self, address: str) -> Optional[Dict[str, Any]]:
         """
