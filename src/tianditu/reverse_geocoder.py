@@ -25,9 +25,6 @@ class ReverseGeocoder:
         self.timeout = timeout
         self.retry = retry
         self.session = requests.Session()
-        self.session.headers.update({
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-        })
     
     def geocode(self, lon: float, lat: float) -> Optional[Dict[str, Any]]:
         """

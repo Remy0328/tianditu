@@ -1,0 +1,18 @@
+[project]
+name = "tianditu"
+version = "1.0.0"
+description = "天地图 Web 服务 API Python SDK"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "python-dotenv>=1.2.1",
+    "requests>=2.25.0",
+]
+authors = [{ name = "Code 小哥" }]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
